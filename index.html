@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跨语问答 · 引用核对</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#142840;--muted:#50667c;--green:#00695d;--pale:#def3ea;--rust:#9a441d;--gray:#d3dfe4}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f2f5f7;font:16px/1.55 "Microsoft YaHei",sans-serif}
+nav{background:#122b40;color:white}
+.wrap{max-width:1200px;width:92%;margin:auto}
+header,.row,.switch,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header{height:72px}
+header strong{font-size:21px;margin-right:18px}
+header small{margin-left:auto;color:#c0d4df}
+button,select{font:inherit;font-size:15px;cursor:pointer;border:1px solid var(--gray);border-radius:6px;padding:8px 15px;color:var(--ink);background:white}
+button:hover,select:hover{border-color:var(--green);background:#e5f4f0}
+button:focus-visible,select:focus-visible{outline:3px solid #ed9c31;outline-offset:2px}
+header button{height:100%;background:none;border:none;color:#c1d2dc;border-radius:0;font-size:16px;border-bottom:3px solid transparent}
+header button:hover,header button.active{background:#1b3b50;color:white;border-color:#58d6b6}
+.row{justify-content:space-between;margin:22px 0 16px}
+.switch{gap:8px}
+.switch .active,.go{color:white;background:var(--green);border-color:var(--green)}
+.go{padding:10px 22px;font-weight:bold}
+.go:hover,.switch .active:hover{background:#075b53}
+small,.muted{color:var(--muted);font-size:14px}
+.sheet{background:white;border:1px solid var(--gray);border-radius:10px;overflow:hidden}
+.question{display:grid;grid-template-columns:1fr minmax(240px,29%);gap:32px;padding:23px 28px}
+h1{font:600 25px/1.34 Georgia,serif;margin:6px 0 7px}
+p{margin:0}
+.choice{border-left:1px solid var(--gray);padding-left:25px}
+.choice b{display:block;font:600 21px/1.3 Georgia,serif;margin:6px 0}
+#gloss{color:var(--green);font-weight:600}
+.comparisons{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--gray);min-height:247px}
+.col{padding:20px 28px}
+.col+div{background:#f5fbf9;border-left:1px solid var(--gray)}
+h2{font-size:20px;line-height:1.4;margin:0 0 12px}
+h2 span{float:right;font-size:14px;margin-top:3px;font-weight:normal;color:var(--muted)}
+.passage{font:18px/1.55 Georgia,serif;max-height:145px;overflow-y:auto;padding-right:10px;scrollbar-width:thin}
+.good{color:var(--green)}
+.bad{color:var(--rust)}
+#verdict{margin-top:12px;font-weight:bold}
+#pending{margin:17px 0 21px;color:var(--muted)}
+#track{border-top:1px solid var(--gray);padding:16px 28px}
+.legend{font-size:13px;gap:16px;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;height:11px;width:11px;margin-right:5px;background:#cadce7}
+.legend span:nth-child(2):before{background:var(--green)}
+.legend span:last-child:before{background:#e8edf0}
+.trackHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#ranks{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:13px 0}
+#ranks span{text-align:center;background:#e8edf0;padding:6px 0;font:600 16px/1.45 Consolas,monospace;border-radius:4px}
+#ranks .seen{background:#cadce7}
+#ranks .pick{background:var(--green);color:white}
+#explain{margin:6px 0 2px}
+details{border-top:1px solid var(--gray);padding:13px 28px}
+summary{cursor:pointer;font-weight:bold;color:#315670}
+details p{padding:10px 0;line-height:1.6}
+footer{padding:16px 0 24px;color:var(--muted);font-size:13px}
+#stats{padding:27px 35px;margin-top:24px}
+#stats h1{font:600 26px/1.5 "Microsoft YaHei",sans-serif;margin:0 0 6px}
+.plothead,.plot{display:grid;grid-template-columns:22% 1fr 22%;align-items:center;gap:22px}
+.plothead{margin-top:28px;color:var(--muted);font-size:15px;padding-bottom:10px}
+.plot{border-top:1px solid #dce4eb;padding:17px 0}
+.bar{display:flex;gap:12px;align-items:center;font-size:18px}
+.bar span{height:23px;background:#557d98;border-radius:2px}
+.bar:last-child span{background:#008776}
+#eff{background:#eff5f8;padding:20px 24px;margin-top:18px;line-height:1.9}
+#eff h2{margin-bottom:5px}
+#clarify{margin-top:16px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:800px){
+header{height:auto;gap:4px;padding-top:12px}
+header strong{width:100%}
+header small{display:none}
+header button{padding:9px 8px}
+.question,.comparisons{grid-template-columns:1fr;gap:0}
+.question,.col,#track,details,#stats{padding:17px}
+.choice{padding:10px 0 0;border:0}
+h1{font-size:22px}
+#ranks{grid-template-columns:repeat(10,1fr)}
+.plothead,.plot{grid-template-columns:30% 1fr 26%;gap:8px;font-size:14px}
+.bar{gap:5px;font-size:14px}
+.bar span{max-width:64%}
+.switch{gap:5px}
+button,select{font-size:14px;padding:7px 9px}
+}
+</style>
+</head>
+<body>
+<nav><header class="wrap"><strong>跨语问答 · 引用核对</strong>
+<button class="active" id="caseTab">单题核对</button><button id="statTab">48 题对比</button>
+<small>Belebele　斯瓦希里语 → 英语</small></header></nav>
+<main class="wrap">
+<div id="fail" role="alert"></div>
+<section id="inspector">
+<div class="row">
+<div class="switch"><select id="case" aria-label="选择测试题"></select>
+<button data-q="13">拳击</button><button data-q="47">地球起源</button><button data-q="32">新加坡</button><button data-q="37">消息来源</button></div>
+<div class="switch"><select id="mode" aria-label="选择权重"><option value="fit">验证集校准</option><option value="equal">等权对照</option></select>
+<button class="go" id="run">运行 A* 搜索</button></div></div>
+<div class="sheet" id="sheet" hidden>
+<div class="question">
+<div><small id="gloss"></small><h1 id="sw"></h1><p id="en" class="muted"></p></div>
+<div class="choice"><small>固定选项 · Qwen 作答记录</small><b id="choice"></b><div id="answercheck"></div></div>
+</div>
+<div class="comparisons">
+<div class="col"><h2>模型原引用 <span id="originalRank"></span></h2><p class="passage" id="original" tabindex="0"></p></div>
+<div class="col"><h2 class="good">A* 选出的证据 <span id="newRank"></span></h2>
+<div id="pending">在重排后的前 20 篇文章中，按问题和模型所选答案查找相关片段。</div>
+<div id="evidence" aria-live="polite" hidden><p id="sentence" class="passage" tabindex="0"></p><p id="verdict"></p></div></div>
+</div>
+<div id="track" hidden>
+<div class="trackHead"><b>候选文章的重排名次</b><div class="legend"><span>已展开</span><span>选中</span><span>已剪枝</span></div></div>
+<div id="ranks"></div><p id="explain"></p>
+</div>
+<details id="reference"><summary>对照标注原文</summary><p id="gold"></p></details>
+<details id="steps" hidden><summary>查看搜索顺序与路径代价</summary><p id="order"></p></details>
+</div>
+</section>
+<section id="stats" class="sheet" hidden>
+<h1>选项固定后，引用能改对多少题？</h1>
+<p class="muted">48 道题使用同一组模型回答，其中 11 道选项正确。右栏同时核对选项和文章编号。</p>
+<div class="plothead"><span>引用策略</span><span>命中标注原文 / 48</span><span>选项和引用都对 / 48</span></div>
+<div id="plot"></div>
+<div id="eff"></div>
+<p id="clarify">命中原文只核对文章编号。片段能否支持选项，需要再读原文判断。耗时仅包括向量载入后的搜索。</p>
+</section>
+<footer>问题、选项和文章来自 Belebele（CC BY-SA 4.0）。模型输出取自本地实验记录，点击搜索时由 Python 实时计算引用路径。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id)
+const topics={13:'拳手阿米尔·汗不支持什么？',47:'科学家想弄清什么？',32:'新加坡以什么闻名？',37:'谁向美国提供了情报？'}
+const meanings={13:'反对女性拳手参加奥运会',47:'地球如何形成',32:'城市绿化',37:'埃塞俄比亚大使馆'}
+const picker=el('case')
+for(let i=1;i<=48;i++)picker.add(new Option('第 '+i+' 题',i))
+let version=0
+function put(id,value){el(id).textContent=value}
+function clean(text){return text.replace(/^"|"$/g,'').replaceAll('""','"')}
+async function request(url){
+ const response=await fetch(url)
+ if(!response.ok)throw Error('请求失败')
+ return response.json()
+}
+async function load(number,run=false){
+ const ticket=++version
+ picker.value=number
+ put('fail','')
+ try{
+  const data=await request('/case?n='+number+'&mode='+el('mode').value)
+  if(ticket!==version)return
+  document.querySelectorAll('[data-q]').forEach(b=>b.classList.toggle('active',b.dataset.q==number))
+  el('sheet').hidden=false
+  put('gloss',topics[number]||'斯瓦希里语问题与英语对照')
+  put('sw',data.question)
+  put('en',data.translation)
+  put('choice',data.choice+'. '+data.answer)
+  put('answercheck',(meanings[number]?meanings[number]+'　':'')+'标准选项 '+data.correct)
+  el('answercheck').className=data.choice===data.correct?'good':'bad'
+  put('original',clean(data.original))
+  el('original').scrollTop=0
+  put('originalRank','第 '+data.oldRank+' 名 · '+(data.before?'命中原文':'未命中原文'))
+  el('originalRank').className=data.before?'good':'bad'
+  const path=data.result
+  el('pending').hidden=run
+  for(const id of ['track','evidence','steps'])el(id).hidden=!run
+  el('steps').open=el('reference').open=false
+  put('newRank',run?'第 '+path.rank+' 名 · 片段 '+(path.window+1):'')
+  put('gold',(data.goldRank?'第 '+data.goldRank+' 名':'未进入前 20 名')+'　'+clean(data.gold)+'　标准答案 '+data.correct+'. '+data.expected)
+  if(!run)return
+  put('sentence',clean(data.sentence))
+  el('sentence').scrollTop=0
+  put('verdict',data.hit?'命中标注原文':'未命中标注原文')
+  el('verdict').className=data.hit?'good':'bad'
+  const expanded=path.trace.map(t=>t.rank)
+  el('ranks').replaceChildren(...data.titles.map((text,i)=>{
+   const block=document.createElement('span')
+   block.title=text
+   block.className=path.rank===i+1?'pick':expanded.includes(i+1)?'seen':''
+   block.textContent=i+1
+   return block
+  }))
+  put('explain','展开 '+path.expanded+' / 20 篇文章，完整计算 '+path.exact+' / '+data.total+' 个片段。最终引用第 '+path.rank+' 名，选项仍为 '+data.choice+'。')
+  put('order','文章权重 '+data.weights[0]+'，片段权重 '+data.weights[1]+'。按代价下界从小到大展开第 '+expanded.join(' → ')+' 名。选中路径的代价为 '+path.cost.toFixed(3)+'。')
+ }catch(error){if(ticket===version)put('fail','无法读取实验数据，请使用“启动系统”重新打开页面。')}
+}
+picker.onchange=()=>load(picker.value)
+document.querySelectorAll('[data-q]').forEach(button=>button.onclick=()=>load(button.dataset.q))
+el('mode').onchange=()=>load(picker.value)
+el('run').onclick=()=>load(picker.value,true)
+function tab(stats){
+ el('inspector').hidden=stats
+ el('stats').hidden=!stats
+ el('caseTab').classList.toggle('active',!stats)
+ el('statTab').classList.toggle('active',stats)
+}
+el('caseTab').onclick=()=>tab(false)
+el('statTab').onclick=async()=>{
+ try{
+  const data=await request('/summary')
+  el('plot').replaceChildren()
+  for(const [key,label] of Object.entries({model:'原始引用',first:'直接取第一名',equal:'等权搜索',calibrated:'校准后搜索'})){
+   const row=document.createElement('div')
+   row.className='plot'
+   const title=document.createElement('b')
+   title.textContent=label
+   row.append(title)
+   for(const field of ['hits','joint']){
+    const val=data.scores[key][field],bar=document.createElement('div'),fill=document.createElement('span')
+    bar.className='bar'
+    fill.style.width=(val/48*100)+'%'
+    bar.append(fill,String(val))
+    row.append(bar)
+   }
+   el('plot').append(row)
+  }
+  const t=data.totals,m=data.median_ms
+  put('eff','A* 与穷举在 48 题中选出了相同的文章和片段。完整打分的片段从 '+t.full+' 个减至 '+t.exact+' 个，整批中位耗时从 '+m.full.toFixed(2)+' 毫秒降至 '+m.astar.toFixed(2)+' 毫秒。')
+  tab(true)
+ }catch(error){put('fail','无法读取评测汇总。')}
+}
+load(13)
+</script>
+</body>
+</html>

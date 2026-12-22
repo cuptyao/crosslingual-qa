@@ -1,0 +1,4 @@
+case,question_zh,claim_zh,material_shown,judgment,review_note
+47,科学家想弄清什么,科学家想弄清地球是如何形成的,"Scientists hope to understand how planets form, especially how the Earth formed ...",支持,有直接对应的表述
+32,新加坡以什么闻名,新加坡以城市绿化闻名,原文只提到新加坡安全、出行方便、购物便利，气候炎热、阳光强烈。,信息不足,地名相同但缺少关于绿化的描述
+37,谁提供了袭击情报,埃塞俄比亚大使馆向美国提供了袭击情报,The U.S. says it has received information from an undisclosed source ...（美国称消息来源未公开）,与回答矛盾,保留原判。来源未公开与指定来源不能从文本直接等同，按严格蕴含标准更宜判作信息不足

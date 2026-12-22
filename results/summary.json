@@ -1,0 +1,92 @@
+{
+  "calibration": {
+    "alpha": 30,
+    "beta": 110,
+    "nll": 0.617304644451553,
+    "used": 40,
+    "equal_nll": 0.7626410834758445,
+    "grid": "0:10:120"
+  },
+  "totals": {
+    "correct": 11,
+    "expanded": 219,
+    "uniform_expanded": 960,
+    "exact": 758,
+    "uniform_exact": 3143,
+    "full": 3143
+  },
+  "scores": {
+    "model": {
+      "hits": 11,
+      "joint": 1
+    },
+    "first": {
+      "hits": 34,
+      "joint": 7
+    },
+    "equal": {
+      "hits": 36,
+      "joint": 7
+    },
+    "calibrated": {
+      "hits": 37,
+      "joint": 8
+    }
+  },
+  "prefixes": {
+    "128": {
+      "expanded": 947,
+      "exact": 3107,
+      "products": 1197696
+    },
+    "256": {
+      "expanded": 563,
+      "exact": 1891,
+      "products": 1046656
+    },
+    "320": {
+      "expanded": 219,
+      "exact": 758,
+      "products": 1054272
+    },
+    "352": {
+      "expanded": 108,
+      "exact": 384,
+      "products": 1118624
+    }
+  },
+  "median_ms": {
+    "astar": 47.5774,
+    "uniform": 55.3886,
+    "full": 54.5675
+  },
+  "batch_ms": {
+    "astar": [
+      48.1361,
+      47.5774,
+      51.6395,
+      48.452,
+      47.3334,
+      47.288,
+      47.3749
+    ],
+    "uniform": [
+      55.5039,
+      54.859,
+      58.8637,
+      55.3886,
+      54.6961,
+      55.117,
+      55.7362
+    ],
+    "full": [
+      54.7745,
+      54.5675,
+      55.3211,
+      53.8311,
+      54.6576,
+      54.0867,
+      53.9951
+    ]
+  }
+}
